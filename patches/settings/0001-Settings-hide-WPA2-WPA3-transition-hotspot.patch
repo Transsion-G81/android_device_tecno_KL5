@@ -1,0 +1,63 @@
+diff --git a/src/com/android/settings/wifi/tether/WifiHotspotSecurityViewModel.java b/src/com/android/settings/wifi/tether/WifiHotspotSecurityViewModel.java
+index 0f912a4efb9..5f9ad46ba76 100644
+--- a/src/com/android/settings/wifi/tether/WifiHotspotSecurityViewModel.java
++++ b/src/com/android/settings/wifi/tether/WifiHotspotSecurityViewModel.java
+@@ -61,7 +61,6 @@ public class WifiHotspotSecurityViewModel extends AndroidViewModel {
+             @NotNull Application application) {
+         super(application);
+         mViewItemMap.put(SECURITY_TYPE_WPA3_SAE, new ViewItem(KEY_SECURITY_WPA3));
+-        mViewItemMap.put(SECURITY_TYPE_WPA3_SAE_TRANSITION, new ViewItem(KEY_SECURITY_WPA2_WPA3));
+         mViewItemMap.put(SECURITY_TYPE_WPA2_PSK, new ViewItem(KEY_SECURITY_WPA2));
+         mViewItemMap.put(SECURITY_TYPE_OPEN, new ViewItem(KEY_SECURITY_NONE));
+ 
+@@ -79,6 +78,9 @@ public class WifiHotspotSecurityViewModel extends AndroidViewModel {
+ 
+     protected void onSecurityTypeChanged(int securityType) {
+         log("onSecurityTypeChanged(), securityType:" + securityType);
++        if (securityType == SECURITY_TYPE_WPA3_SAE_TRANSITION) {
++            securityType = SECURITY_TYPE_WPA3_SAE;
++        }
+         for (Map.Entry<Integer, ViewItem> entry : mViewItemMap.entrySet()) {
+             entry.getValue().mIsChecked = entry.getKey().equals(securityType);
+         }
+diff --git a/src/com/android/settings/wifi/tether/WifiTetherSecurityPreferenceController.java b/src/com/android/settings/wifi/tether/WifiTetherSecurityPreferenceController.java
+index 6f59411cd31..e362a9ead74 100644
+--- a/src/com/android/settings/wifi/tether/WifiTetherSecurityPreferenceController.java
++++ b/src/com/android/settings/wifi/tether/WifiTetherSecurityPreferenceController.java
+@@ -65,6 +65,10 @@ public class WifiTetherSecurityPreferenceController extends WifiTetherBasePrefer
+         for (int i = 0; i < securityNames.length; i++) {
+             mSecurityMap.put(Integer.parseInt(securityValues[i]), securityNames[i]);
+         }
++        // WPA2/WPA3 transition mode is broken with the MTK softap driver on these
++        // devices; only offer WPA3-SAE and WPA2-PSK.
++        mSecurityMap.keySet().removeIf(
++                key -> key == SoftApConfiguration.SECURITY_TYPE_WPA3_SAE_TRANSITION);
+         mWifiManager.registerSoftApCallback(context.getMainExecutor(), this);
+     }
+ 
+@@ -92,14 +96,18 @@ public class WifiTetherSecurityPreferenceController extends WifiTetherBasePrefer
+         }
+         final ListPreference preference = (ListPreference) mPreference;
+         // If the device is not support WPA3 then remove the WPA3 options.
+-        if (!mIsWpa3Supported && mSecurityMap.keySet()
+-                .removeIf(key -> key > SoftApConfiguration.SECURITY_TYPE_WPA2_PSK)) {
+-            preference.setEntries(mSecurityMap.values().stream().toArray(CharSequence[]::new));
+-            preference.setEntryValues(mSecurityMap.keySet().stream().map(i -> Integer.toString(i))
+-                    .toArray(CharSequence[]::new));
++        if (!mIsWpa3Supported) {
++            mSecurityMap.keySet()
++                    .removeIf(key -> key > SoftApConfiguration.SECURITY_TYPE_WPA2_PSK);
+         }
+-
+-        final int securityType = mWifiManager.getSoftApConfiguration().getSecurityType();
++        preference.setEntries(mSecurityMap.values().stream().toArray(CharSequence[]::new));
++        preference.setEntryValues(mSecurityMap.keySet().stream().map(i -> Integer.toString(i))
++                .toArray(CharSequence[]::new));
++
++        final int configuredType = mWifiManager.getSoftApConfiguration().getSecurityType();
++        final int securityType = configuredType
++                == SoftApConfiguration.SECURITY_TYPE_WPA3_SAE_TRANSITION
++                        ? SoftApConfiguration.SECURITY_TYPE_WPA3_SAE : configuredType;
+         mSecurityValue = mSecurityMap.get(securityType) != null
+                 ? securityType : SoftApConfiguration.SECURITY_TYPE_WPA2_PSK;
+ 

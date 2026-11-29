@@ -1,0 +1,55 @@
+diff --git a/service/java/com/android/server/wifi/HostapdHalAidlImp.java b/service/java/com/android/server/wifi/HostapdHalAidlImp.java
+index 3107b85ff0..c8f9643f1d 100644
+--- a/service/java/com/android/server/wifi/HostapdHalAidlImp.java
++++ b/service/java/com/android/server/wifi/HostapdHalAidlImp.java
+@@ -626,7 +626,10 @@ public class HostapdHalAidlImp implements IHostapdHal {
+                 encryptionType = EncryptionType.WPA2;
+                 break;
+             case SoftApConfiguration.SECURITY_TYPE_WPA3_SAE_TRANSITION:
+-                encryptionType = EncryptionType.WPA3_SAE_TRANSITION;
++                // MTK softap SAE PMKSA caching breaks Apple clients in WPA2/WPA3
++                // transition mode. Treat it as SAE-only so stale PMKIDs cannot be
++                // reused with the PSK AKM.
++                encryptionType = EncryptionType.WPA3_SAE;
+                 break;
+             case SoftApConfiguration.SECURITY_TYPE_WPA3_SAE:
+                 encryptionType = EncryptionType.WPA3_SAE;
+diff --git a/service/java/com/android/server/wifi/HostapdHalHidlImp.java b/service/java/com/android/server/wifi/HostapdHalHidlImp.java
+index 4e675fdc45..902e3950e1 100644
+--- a/service/java/com/android/server/wifi/HostapdHalHidlImp.java
++++ b/service/java/com/android/server/wifi/HostapdHalHidlImp.java
+@@ -945,8 +945,11 @@ public class HostapdHalHidlImp implements IHostapdHal {
+                 encryptionType = IHostapd.EncryptionType.WPA2;
+                 break;
+             case SoftApConfiguration.SECURITY_TYPE_WPA3_SAE_TRANSITION:
++                // MTK softap SAE PMKSA caching breaks Apple clients in WPA2/WPA3
++                // transition mode. Treat it as SAE-only so stale PMKIDs cannot be
++                // reused with the PSK AKM.
+                 encryptionType = android.hardware.wifi.hostapd.V1_2
+-                        .IHostapd.EncryptionType.WPA3_SAE_TRANSITION;
++                        .IHostapd.EncryptionType.WPA3_SAE;
+                 break;
+             case SoftApConfiguration.SECURITY_TYPE_WPA3_SAE:
+                 encryptionType = android.hardware.wifi.hostapd.V1_2
+diff --git a/service/java/com/android/server/wifi/WifiApConfigStore.java b/service/java/com/android/server/wifi/WifiApConfigStore.java
+index 06cfc0df23..c628be3e1c 100644
+--- a/service/java/com/android/server/wifi/WifiApConfigStore.java
++++ b/service/java/com/android/server/wifi/WifiApConfigStore.java
+@@ -448,7 +448,7 @@ public class WifiApConfigStore {
+         try {
+             if (ApConfigUtil.isWpa3SaeSupported(mContext)) {
+                 configBuilder.setPassphrase(generatePassword(),
+-                        SECURITY_TYPE_WPA3_SAE_TRANSITION);
++                        SECURITY_TYPE_WPA3_SAE);
+             } else {
+                 configBuilder.setPassphrase(generatePassword(),
+                         SECURITY_TYPE_WPA2_PSK);
+@@ -545,7 +545,7 @@ public class WifiApConfigStore {
+                                 SECURITY_TYPE_WPA3_SAE);
+                     } else {
+                         configBuilder.setPassphrase(generatePassword(),
+-                                SECURITY_TYPE_WPA3_SAE_TRANSITION);
++                                SECURITY_TYPE_WPA3_SAE);
+                     }
+                 } else {
+                     configBuilder.setPassphrase(generatePassword(),
