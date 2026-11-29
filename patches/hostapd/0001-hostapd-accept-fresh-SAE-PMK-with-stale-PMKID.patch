@@ -1,0 +1,21 @@
+diff --git a/src/ap/wpa_auth_ie.c b/src/ap/wpa_auth_ie.c
+index 83ae4e06..261f4366 100644
+--- a/src/ap/wpa_auth_ie.c
++++ b/src/ap/wpa_auth_ie.c
+@@ -1311,9 +1311,14 @@ wpa_validate_wpa_ie(struct wpa_authenticator *wpa_auth,
+ 		 * the standard does not require the AP to reject association.
+ 		 * The PMKSA that was just derived using SAE authentication
+ 		 * can be used regardless of which PMKID(s) are indicated in the
+-		 * (Re)Association Request frame. */
++		 * (Re)Association Request frame.
++		 *
++		 * A completed SAE exchange sets sm->pmkid even when PMKSA
++		 * caching is not used. Some clients (e.g., iPhones) include a
++		 * stale PMKID in the following association request; accept the
++		 * fresh SAE PMK instead of failing with status 53. */
+ 		if (!ap_sae_offload && data.num_pmkid && !sm->pmksa &&
+-		    sm->auth_alg == WLAN_AUTH_OPEN) {
++		    !sm->pmkid_set && sm->auth_alg == WLAN_AUTH_OPEN) {
+ 			wpa_auth_vlogger(wpa_auth, sm->addr, LOGGER_DEBUG,
+ 					 "No PMKSA cache entry found for SAE");
+ 			return WPA_INVALID_PMKID;

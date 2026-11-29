@@ -9,6 +9,8 @@ WPA2/WPA3 transition mode.
 - `patches/wifi` makes default and saved transition-mode softap configs use
   WPA3-SAE only at the hostapd HAL boundary.
 - `patches/settings` hides/remaps the WPA2/WPA3 transition option.
+- `patches/hostapd` accepts the fresh SAE PMK when a client sends a stale PMKID,
+  which is the status 53 (`INVALID_PMKID`) iPhone failure.
 
 The patches are applied automatically from `vendorsetup.sh` when
 `envsetup.sh` is sourced. Check the terminal output for `Wi-Fi WPA3 patch OK`

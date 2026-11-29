@@ -286,6 +286,73 @@ apply_kl5_settings_wpa3_patches() {
     return 0
 }
 
+# Applies patches/hostapd/*.patch to external/wpa_supplicant_8.
+# Opt out with PATCH_WPA3=0. Details: patches/hostapd/README.md.
+apply_kl5_hostapd_wpa3_patches() {
+    top="${ANDROID_BUILD_TOP:-$PWD}"
+    self="${BASH_SOURCE[0]:-$0}"
+    here="$(cd "$(dirname "$self")" 2>/dev/null && pwd)" || here=""
+
+    hostapd="$top/external/wpa_supplicant_8"
+    pdir="${here:-$top/device/tecno/KL5}/patches/hostapd"
+
+    if [ ! -d "$hostapd" ]; then
+        echo "vendorsetup.sh: $hostapd does not exist - hostapd WPA3 patch skipped" >&2
+        return 0
+    fi
+    if [ ! -d "$pdir" ]; then
+        echo "vendorsetup.sh: $pdir does not exist - hostapd WPA3 patch skipped" >&2
+        return 0
+    fi
+
+    failed=0
+    seen=0
+    for p in "$pdir"/[0-9][0-9][0-9][0-9]-*.patch; do
+        [ -f "$p" ] || continue
+        seen=$((seen + 1))
+        name=$(basename "$p")
+
+        if [ -d "$hostapd/.git" ]; then
+            if git -C "$hostapd" apply --reverse --check "$p" 2>/dev/null; then
+                echo "  $name: already applied"
+                continue
+            fi
+            if git -C "$hostapd" apply --check "$p" 2>/dev/null; then
+                if git -C "$hostapd" apply "$p" 2>/dev/null; then
+                    echo "  $name: applied"
+                else
+                    echo "  $name: FAILED (git apply)" >&2
+                    failed=1
+                fi
+                continue
+            fi
+        fi
+
+        if patch -p1 --reverse --dry-run --fuzz=3 -d "$hostapd" -i "$p" >/dev/null 2>&1; then
+            echo "  $name: already applied"
+        elif patch -p1 --dry-run --fuzz=3 -d "$hostapd" -i "$p" >/dev/null 2>&1; then
+            if patch -p1 --fuzz=3 --no-backup-if-mismatch -d "$hostapd" -i "$p" >/dev/null 2>&1; then
+                echo "  $name: applied (patch --fuzz=3)"
+            else
+                echo "  $name: FAILED (patch)" >&2
+                failed=1
+            fi
+        else
+            echo "  $name: FAILED - apply it by hand, see $pdir/README.md" >&2
+            failed=1
+        fi
+    done
+
+    if [ "$seen" -eq 0 ]; then
+        echo "vendorsetup.sh: no patches found in $pdir" >&2
+    elif [ "$failed" -eq 0 ]; then
+        echo "vendorsetup.sh: hostapd WPA3 patch OK"
+    else
+        echo "vendorsetup.sh: hostapd WPA3 patch NOT applied - iPhone WPA3 may still fail" >&2
+    fi
+    return 0
+}
+
 case "${PATCH_WPA3:-1}" in
     0|false|FALSE|False|no|NO|off|OFF)
         echo "vendorsetup.sh: PATCH_WPA3=$PATCH_WPA3 - WPA3 softap patches skipped"
@@ -293,5 +360,6 @@ case "${PATCH_WPA3:-1}" in
     *)
         apply_kl5_wifi_wpa3_patches
         apply_kl5_settings_wpa3_patches
+        apply_kl5_hostapd_wpa3_patches
         ;;
 esac
