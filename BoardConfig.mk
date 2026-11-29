@@ -99,7 +99,15 @@ PRODUCT_COPY_FILES += \
 	$(LOCAL_KERNEL):kernel
 
 TARGET_PREBUILT_DTB := $(DEVICE_PATH)/prebuilt/dtb.img
+
+# KL5n uses the imx582 sensor; the shared KL5 DTBO only describes
+# hi5022q/s5kjn1, so load the KL5n DTBO for that product.  Without this the
+# camera HAL gets the wrong sensor/actuator nodes (bad AF, especially at macro
+# distances).  Keep the KL5 DTBO as the default for lineage_KL5.
 BOARD_PREBUILT_DTBOIMAGE := $(DEVICE_PATH)/prebuilt/dtbo.img
+ifneq ($(filter lineage_KL5n,$(PRODUCT_NAME)),)
+BOARD_PREBUILT_DTBOIMAGE := $(DEVICE_PATH)/prebuilt/dtbo_kl5n.img
+endif
 
 ## vendor_boot modules
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(DEVICE_PATH)/modules/modules.load.vendor_boot))
