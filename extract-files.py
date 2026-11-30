@@ -69,7 +69,12 @@ blob_fixups: blob_fixups_user_type = {
     ('vendor/bin/hw/mtkfusionrild'): blob_fixup()
         .add_needed('libbase_shim.so'),
     'vendor/lib64/hw/hwcomposer.mt6768.so' : blob_fixup()
-        .add_needed('libprocessgroup_shim.so')
+        .add_needed('libprocessgroup_shim.so'),
+    # Stop gen4m rejecting iPhones that send a PMKID in SAE association requests.
+    'vendor/firmware/wifi.cfg': blob_fixup()
+        .regex_replace(r'(?m)^SapCheckPmkidInDriver[ \t]+[^\r\n]*',
+                       'SapCheckPmkidInDriver 0')
+        .add_line_if_missing('SapCheckPmkidInDriver 0'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
