@@ -211,6 +211,8 @@ BOARD_AVB_VBMETA_VENDOR_ROLLBACK_INDEX := 1
 BOARD_AVB_VBMETA_VENDOR_ROLLBACK_INDEX_LOCATION := 3
 
 # Wi-Fi
+# gen4m drops the SAE AKM unless the supplicant skips WPA_VERSION_3.
+$(call soong_config_set_bool,wpa_supplicant_8,board_wlan_mtk_gen4m,true)
 WPA_SUPPLICANT_VERSION := VER_0_8_X
 BOARD_WPA_SUPPLICANT_DRIVER := NL80211
 BOARD_HOSTAPD_DRIVER := NL80211
