@@ -237,8 +237,11 @@
     <bool name="config_useDevInputEventForAudioJack">true</bool>
 
     <!-- Boolean indicating USSD over IMS is allowed.
-     If it is not supported due to modem limitations, USSD send over the CS pipe instead.-->
-    <bool name="config_allow_ussd_over_ims">true</bool>
+     If it is not supported due to modem limitations, USSD send over the CS pipe instead.
+     Stock Transsion sets true because their MTK telephony stack handles USSD over IMS;
+     these trees ship AOSP telephony, which only retries over CS on one IMS reason code,
+     so USSD over IMS silently dies for some carriers. Keep false to use the modem RIL pipe. -->
+    <bool name="config_allow_ussd_over_ims">false</bool>
 
     <!-- Flag specifying whether WFC over IMS is available on device -->
     <bool name="config_device_wfc_ims_available">true</bool>
