@@ -371,7 +371,7 @@ on post-fs-data
     chown system system /sys/devices/platform/charger/tran_aichg_disable_charger
     chmod 0666 /sys/devices/platform/charger/tran_aichg_disable_charger
     chown system system /sys/devices/platform/charger/bypass_charger
-    chmod 0666 /sys/devices/platform/charger/bypass_charger
+    chmod 0660 /sys/devices/platform/charger/bypass_charger
     #MG-CHG(Bypass):bypass function by jianqiang.ouyang 20230110 end
 
     # PMIC property

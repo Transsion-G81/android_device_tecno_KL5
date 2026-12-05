@@ -33,3 +33,6 @@ type sysfs_wide_torch_file, fs_type, sysfs_type;
 # OTG
 type sysfs_OTG_STATE_file, fs_type, sysfs_type;
 type sysfs_OTG_CTL_file, fs_type, sysfs_type;
+
+# Bypass charging
+type sysfs_aichg_file, fs_type, sysfs_type;

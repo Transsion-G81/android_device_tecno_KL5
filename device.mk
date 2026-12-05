@@ -183,6 +183,15 @@ PRODUCT_PACKAGES += \
     android.hardware.health@2.1-impl.recovery \
     android.hardware.health@2.1-service
 
+# Lineage Health (bypass charging)
+PRODUCT_PACKAGES += \
+    vendor.lineage.health-service.default
+
+# Node is inverted: 1 stops charging (bypass), 0 charges normally.
+$(call soong_config_set,lineage_health,charging_control_charging_path,/sys/devices/platform/charger/bypass_charger)
+$(call soong_config_set,lineage_health,charging_control_charging_enabled,0)
+$(call soong_config_set,lineage_health,charging_control_charging_disabled,1)
+
 # HIDL 
 PRODUCT_PACKAGES += \
     libhidltransport \

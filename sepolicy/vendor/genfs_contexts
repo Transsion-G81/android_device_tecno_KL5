@@ -1,3 +1,6 @@
+# Bypass charging
+genfscon sysfs /devices/platform/charger/bypass_charger u:object_r:sysfs_aichg_file:s0
+
 # DT2W
 genfscon proc /gesture_function                                                                                         u:object_r:proc_gesture_function:s0
 genfscon proc /gesture_state                                                                                            u:object_r:proc_gesture_state:s0
