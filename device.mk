@@ -36,6 +36,17 @@ PRODUCT_PACKAGES += \
 PRODUCT_BOOT_JARS += \
     system_ext:mediatek-common
 
+# The MTK IMS prebuilt jars are built against an older framework and fail
+# dex2oat verification against this platform (e.g. MtkDataNetwork calls the
+# package-private DataNetwork.ConnectedState constructor).  Skip AOT preopt
+# for them; they are still installed and run through the JIT.
+PRODUCT_DEX_PREOPT_MODULE_CONFIGS += \
+    mediatek-telephony-common=disable \
+    mediatek-telephony-base=disable \
+    mediatek-ims-base=disable \
+    mediatek-ims-common=disable \
+    mediatek-telecom-common=disable
+
 PRODUCT_COPY_FILES += \
     vendor/mediatek/ims/configs/permissions/privapp-permissions-com.mediatek.ims.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-com.mediatek.ims.xml \
     vendor/mediatek/ims/configs/permissions/privapp-permissions-com.mediatek.telephony.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-com.mediatek.telephony.xml \
