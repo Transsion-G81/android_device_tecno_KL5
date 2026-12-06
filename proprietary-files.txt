@@ -1059,7 +1059,7 @@ vendor/lib64/libcodec2_vpp_rs_plugin.so
 vendor/lib64/libMtkOmxCore.so
 vendor/lib64/libmvpu_config_data.so
 vendor/lib64/libstagefrighthw.so
-vendor/lib64/libformatter.so
+vendor/lib64/libformatter.so:vendor/lib64/libformatter_mtk.so;FIX_SONAME
 vendor/lib64/libmp3dec_mtk.so
 vendor/lib/libmp3dec_mtk.so
 

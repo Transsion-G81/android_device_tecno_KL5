@@ -78,6 +78,8 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace(r'(?m)^SapCheckPmkidInDriver[ \t]+[^\r\n]*',
                        'SapCheckPmkidInDriver 0')
         .add_line_if_missing('SapCheckPmkidInDriver 0'),
+    ('vendor/lib64/libcodec2_mtk_vdec.so', 'vendor/lib64/libcodec2_mtk_venc.so'): blob_fixup()
+        .replace_needed('libformatter.so', 'libformatter_mtk.so'),
 }  # fmt: skip
 
 module = ExtractUtilsModule(
