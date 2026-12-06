@@ -360,11 +360,13 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/google/pixel/usb \
     hardware/lineage/interfaces/power-libperfmgr \
     hardware/mediatek \
-    hardware/mediatek/libmtkperf_client 
+    hardware/mediatek/libmtkperf_client \
+    hardware/millennium
 
 # Thermal
 PRODUCT_PACKAGES += \
-    android.hardware.thermal@1.0-impl
+    android.hardware.thermal@1.0-impl \
+    pixelatoms-cpp.vendor
 
 PRODUCT_PACKAGES += \
     android.hardware.thermal@2.0.vendor
