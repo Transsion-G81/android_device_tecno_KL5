@@ -140,7 +140,6 @@ genfscon sysfs /devices/platform/soc/1a000000.camisp_legacy/wakeup u:object_r:sy
 genfscon sysfs /devices/platform/11cb0000.i2c3/i2c-3/3-0028/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/11f00000.i2c6/i2c-6/6-0067/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/11e01000.i2c5/i2c-5/5-0034/wakeup u:object_r:sysfs_wakeup:s0
-genfscon sysfs /devices/platform/11e01000.i2c5/i2c-5/5-004e/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/11f00000.i2c5/i2c-5/5-0034/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/11f00000.i2c5/i2c-5/5-004e/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/1c804000.spmi/spmi-0/0-04/wakeup u:object_r:sysfs_wakeup:s0
@@ -166,7 +165,6 @@ genfscon sysfs /devices/platform/soc/1e000000.adspsys/wakeup u:object_r:sysfs_wa
 genfscon sysfs /devices/platform/10800000.adsp_core0/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/19030000.vpu_core0/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/19031000.vpu_core1/wakeup u:object_r:sysfs_wakeup:s0
-genfscon sysfs /devices/platform/soc/1f000000.mdp/wakeup/ u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/11201000.usb0/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/11211000.usb1/wakeup u:object_r:sysfs_wakeup:s0
 genfscon sysfs /devices/platform/soc/1e980000.gce/wakeup u:object_r:sysfs_wakeup:s0
