@@ -26,4 +26,8 @@ allow xgsi_log proc_mounts:file r_file_perms;
 
 # the scripts probe /metadata before /data; /mnt/vendor/persist is a
 # vendor-only type and is not visible to this system-side (system_ext) policy
-dontaudit xgsi_log metadata_file:dir { create write add_name };
+# /metadata and /data/media/0 mirrors are best-effort
+allow xgsi_log metadata_file:dir create_dir_perms;
+allow xgsi_log metadata_file:file create_file_perms;
+allow xgsi_log media_rw_data_file:dir create_dir_perms;
+allow xgsi_log media_rw_data_file:file create_file_perms;
