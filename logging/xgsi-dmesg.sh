@@ -42,6 +42,14 @@ fi
 [ -n "$ldir" ] && [ -f "$ldir/crash.log" ] && mv -f "$ldir/crash.log" "$ldir/crash.prev.log" 2>/dev/null
 echo "XGSI: kernel log -> $kdir/dmesg.log, logcat -> ${ldir:-none}/logcat.log" > /dev/kmsg
 
+mdirs=""
+for d in /metadata/xgsi /data/media/0/xgsi; do
+    [ "$d" = "$kdir" ] && continue
+    [ "$d" = "$ldir" ] && continue
+    mkdir -p "$d" 2>/dev/null || continue
+    mdirs="$mdirs $d"
+done
+
 pstore_dir="${ldir:-$kdir}"
 grab_pstore() {
     [ -d /sys/fs/pstore ] || return 1
@@ -92,6 +100,12 @@ while [ $i -lt 900 ]; do
             mv -f "$ldir/logcat.new" "$ldir/logcat.log"
         fi
     fi
+    for d in $mdirs; do
+        for f in dmesg.log logcat.log crash.log; do
+            [ -f "$kdir/$f" ] && cp -f "$kdir/$f" "$d/$f" 2>/dev/null
+        done
+        cp -f "$kdir"/pstore-*.log "$kdir"/last_kmsg.log "$d/" 2>/dev/null
+    done
     sync
     [ "$(getprop sys.boot_completed)" = "1" ] && break
     sleep 2

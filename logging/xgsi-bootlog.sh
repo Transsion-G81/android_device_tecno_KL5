@@ -30,6 +30,15 @@ if [ -z "$dir" ]; then
     exit 1
 fi
 
-[ -f "$dir/boot.log" ] && mv -f "$dir/boot.log" "$dir/boot.prev.log" 2>/dev/null
-echo "XGSI: boot log -> $dir/boot.log" > /dev/kmsg
-exec logcat -b all -v threadtime,uid -f "$dir/boot.log" -r 4096 -n 5
+dirs="$dir"
+for d in /metadata/xgsi /data/media/0/xgsi; do
+    mkdir -p "$d" 2>/dev/null || continue
+    dirs="$dirs $d"
+done
+
+for d in $dirs; do
+    [ -f "$d/boot.log" ] && mv -f "$d/boot.log" "$d/boot.prev.log" 2>/dev/null
+    echo "XGSI: boot log -> $d/boot.log" > /dev/kmsg
+    logcat -b all -v threadtime,uid -f "$d/boot.log" -r 4096 -n 5 &
+done
+wait
