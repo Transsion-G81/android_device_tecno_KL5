@@ -47,3 +47,4 @@
 # from device/mediatek/sepolicy_vndr (base/vendor/{file,service}_contexts);
 # do not duplicate them here (checkfc fails on identical specs).
 
+/data/vendor/audio/dts(/.*)?    u:object_r:vendor_dts_data_file:s0

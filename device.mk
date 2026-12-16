@@ -431,6 +431,17 @@ PRODUCT_PACKAGES += \
     libwifi-hal-mediatek \
     android.hardware.wifi-service
 
+# DTS
+$(call inherit-product, packages/apps/DtsSound/config.mk)
+PRODUCT_PACKAGES += \
+    libdts-eagle-shared \
+    libdtsdsec \
+    libdtsaudio
+
+PRODUCT_COPY_FILES += \
+    $(call find-copy-subdir-files,*,vendor/tecno/KL5/proprietary/vendor/etc/dts,$(TARGET_COPY_OUT_VENDOR)/etc/dts) \
+    vendor/tecno/KL5/proprietary/vendor/etc/init/dts.rc:$(TARGET_COPY_OUT_VENDOR)/etc/init/dts.rc
+
 # Debugging
 ifeq ($(WITH_XGSI_LOGS),true)
     PRODUCT_COPY_FILES += \

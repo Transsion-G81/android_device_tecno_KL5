@@ -38,4 +38,4 @@ ro.vendor.oem.meid u:object_r:vendor_mtk_radio_prop:s0
 vendor.sys.thermal. u:object_r:vendor_thermal_engine_prop:s0
 
 # TEE property
-vendor.tee.googlekey.status                          u:object_r:vendor_mtk_trustonic_tee_prop:s0
+vendor.tee.googlekey.status                          u:object_r:vendor_mtk_trustonic_tee_prop:s0ro.vendor.dts.    u:object_r:vendor_dts_prop:s0
