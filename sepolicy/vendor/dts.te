@@ -10,7 +10,3 @@ allow vendor_init vendor_dts_prop:property_service set;
 allow hal_audio_default vendor_dts_data_file:dir r_dir_perms;
 allow hal_audio_default vendor_dts_data_file:file r_file_perms;
 get_prop(hal_audio_default, vendor_dts_prop);
-
-# audioserver owns the persisted settings file
-allow audioserver vendor_dts_data_file:dir rw_dir_perms;
-allow audioserver vendor_dts_data_file:file rw_file_perms;
