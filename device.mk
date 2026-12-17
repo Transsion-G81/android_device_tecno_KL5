@@ -375,7 +375,8 @@ PRODUCT_SOONG_NAMESPACES += \
     hardware/mediatek \
     hardware/mediatek/libmtkperf_client \
     hardware/mediatek/wlan/wifi_hal \
-    hardware/millennium
+    hardware/millennium \
+    vendor/tecno/KL5
 
 # Thermal
 PRODUCT_PACKAGES += \
