@@ -1,0 +1,13 @@
+rust_ffi_shared {
+    name: "libdtsaudio",
+    crate_name: "dtsaudio",
+    srcs: ["src/lib.rs"],
+    vendor: true,
+    compile_multilib: "both",
+    relative_install_path: "soundfx",
+    edition: "2021",
+    shared_libs: [
+        "libdts-eagle-shared",
+        "liblog",
+    ],
+}
