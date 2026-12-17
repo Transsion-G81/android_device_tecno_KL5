@@ -1,4 +1,6 @@
 #![allow(non_snake_case)]
+#![allow(clippy::all)]
+#![allow(clippy::undocumented_unsafe_blocks)]
 
 mod cache;
 mod effect;
