@@ -3,9 +3,16 @@ rust_ffi_shared {
     crate_name: "dtsaudio",
     srcs: ["src/lib.rs"],
     vendor: true,
-    compile_multilib: "both",
+    // the product is 64-bit only and the effect is loaded by 64-bit audioserver
+    compile_multilib: "64",
     relative_install_path: "soundfx",
     edition: "2021",
+    // upstream code does not wrap unsafe-fn bodies and predates AOSP's lint set
+    flags: [
+        "-Aunsafe_op_in_unsafe_fn",
+        "-Aclippy::undocumented_unsafe_blocks",
+        "-Amissing_docs",
+    ],
     shared_libs: [
         "libdts-eagle-shared",
         "liblog",
