@@ -118,4 +118,10 @@
         </postprocess>
     -->
 
+    <postprocess>
+        <stream type="music">
+            <apply effect="dtsaudio"/>
+        </stream>
+    </postprocess>
+
 </audio_effects_conf>
