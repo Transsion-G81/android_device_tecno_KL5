@@ -23,6 +23,7 @@ $(call inherit-product, $(SRC_TARGET_DIR)/product/virtual_ab_ota/vabc_features.m
 # Inherit common MediaTek IMS (bypass ims.mk's mediatek-frameworks.mk so
 # hardware/mediatek's telecom/telephony stubs are not added to PRODUCT_BOOT_JARS)
 $(call inherit-product, vendor/mediatek/ims/ims-vendor.mk)
+$(call inherit-product, hardware/lineage/compat/frameworks/compat.mk)
 
 PRODUCT_SOURCE_ROOT_DIRS += \
     -hardware/mediatek/frameworks/telecom-common \
