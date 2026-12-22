@@ -3,8 +3,8 @@ rust_ffi_shared {
     crate_name: "dtsaudio",
     srcs: ["src/lib.rs"],
     vendor: true,
-    // the product is 64-bit only and the effect is loaded by 64-bit audioserver
-    compile_multilib: "64",
+    // the effect HAL is 32-bit even on a 64-bit product
+    compile_multilib: "both",
     relative_install_path: "soundfx",
     edition: "2021",
     // upstream code does not wrap unsafe-fn bodies and predates AOSP's lint set

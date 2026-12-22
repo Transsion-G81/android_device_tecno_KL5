@@ -91,7 +91,9 @@ pub struct BufferConfig {
     pub mask: u16,
 }
 
+#[cfg(target_pointer_width = "64")]
 const _: () = assert!(std::mem::size_of::<BufferConfig>() == 0x38);
+#[cfg(target_pointer_width = "64")]
 const _: () = assert!(std::mem::size_of::<EffectConfig>() == 0x70);
 
 #[repr(C)]
