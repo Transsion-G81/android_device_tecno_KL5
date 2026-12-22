@@ -11,7 +11,15 @@ the shade is open.
 diff --git a/packages/SystemUI/src/com/android/systemui/shade/NotificationShadeWindowControllerImpl.java b/packages/SystemUI/src/com/android/systemui/shade/NotificationShadeWindowControllerImpl.java
 --- a/packages/SystemUI/src/com/android/systemui/shade/NotificationShadeWindowControllerImpl.java
 +++ b/packages/SystemUI/src/com/android/systemui/shade/NotificationShadeWindowControllerImpl.java
-@@ -261,6 +261,15 @@ public class NotificationShadeWindowControllerImpl implements NotificationShadeW
+@@ -36,6 +36,7 @@ import android.os.Handler;
+ import android.os.IBinder;
+ import android.os.RemoteException;
+ import android.os.Trace;
++import android.provider.Settings;
+ import android.util.Log;
+ import android.view.Display;
+ import android.view.IWindow;
+@@ -260,6 +261,15 @@ public class NotificationShadeWindowControllerImpl implements NotificationShadeW
          if (mCurrentState.shadeOrQsExpanded != isExpanded) {
              mCurrentState.shadeOrQsExpanded = isExpanded;
              apply(mCurrentState);
