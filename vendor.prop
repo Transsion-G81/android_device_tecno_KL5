@@ -304,3 +304,5 @@ ro.lmk.thrashing_limit_decay=25
 ro.lmk.swap_free_low_percentage=10
 ro.lmk.swap_util_max=95
 ro.lmk.kill_heaviest_task=true
+# DTS
+ro.vendor.dts.model=TECNO KL5n
